@@ -82,15 +82,7 @@ export interface SiteConfig {
   socials: SocialLink[];
   /** Where "Book" / "Reserve" buttons point when an item has no URL of its own. */
   bookingUrl: string;
-  forms: {
-    /**
-     * Endpoint for the contact form (Formspree, Web3Forms, your own API…).
-     * Leave empty to run the form in demo mode (validated, never sent).
-     */
-    contactAction: string;
-    /** Endpoint for the newsletter form. Leave empty for demo mode. */
-    newsletterAction: string;
-  };
+
   seo: {
     /** Title used on the home page. Other pages use `Page title | name`. */
     defaultTitle: string;
@@ -171,18 +163,6 @@ export interface VisitStep {
   title: string;
   description: string;
   icon?: string;
-}
-
-export interface PricingPlan {
-  name: string;
-  description: string;
-  monthlyPrice: number;
-  yearlyPrice: number;
-  features: string[];
-  featured?: boolean;
-  badge?: string;
-  ctaLabel: string;
-  ctaUrl: string;
 }
 
 export interface Testimonial {

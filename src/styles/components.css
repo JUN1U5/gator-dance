@@ -15,6 +15,66 @@
 .menu-toggle .icon-close, .menu-toggle[aria-expanded="true"] .icon-menu { display: none }
 .menu-toggle[aria-expanded="true"] .icon-close { display: block }
 
+/* ===== fixed header that fades in when scrolling UP again with a blurred background (blue-ink)  ====== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: none;
+
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+
+  /* top-of-page appearance: no background */
+  background: transparent;
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+
+transition:
+  transform 220ms ease,
+  opacity 220ms ease,
+  background-color 220ms ease,
+  backdrop-filter 220ms ease,
+  box-shadow 220ms ease;
+}
+
+/* hidden while scrolling down */
+.site-header.is-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* shown while scrolling up, with dark blurred background */
+.site-header.has-bg {
+  background: rgba(14, 37, 59, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
+}
+
 /* =========================================================
    Hero
    ========================================================= */
@@ -548,32 +608,6 @@ html:not(.js) .hotspot {
 }
 
 /* =========================================================
-   Pricing
-   ========================================================= */
-.billing { display: inline-flex; padding: 4px; border-radius: var(--radius-pill); background: var(--color-white); border: 1px solid var(--color-line) }
-.billing button { height: 38px; padding: 0 18px; border-radius: var(--radius-pill); font-size: var(--fs-small); color: var(--color-stone); transition: background .25s, color .25s }
-.billing button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-white) }
-.billing em { font-style: normal; font-size: var(--fs-xs); margin-left: 4px }
-html:not(.js) .billing { display: none }
-.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch }
-.plan { display: flex; flex-direction: column; padding: 36px 32px; border-radius: var(--radius-lg); background: var(--color-white); border: 1px solid var(--color-line) }
-.plan--featured { background: var(--color-ink); color: var(--color-white); border-color: var(--color-ink) }
-.plan__top { display: flex; justify-content: space-between; align-items: center; gap: 12px }
-.plan h3 { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.7rem }
-.plan--featured .tag { background: rgba(255, 255, 255, .12); color: var(--color-white) }
-.plan__desc { margin-top: 10px; font-size: var(--fs-small); color: var(--color-stone) }
-.plan--featured .plan__desc, .plan--featured .plan__per { color: rgba(255, 255, 255, .65) }
-.plan__price { display: flex; align-items: baseline; gap: 6px; margin: 30px 0 26px; padding-bottom: 26px; border-bottom: 1px solid var(--color-line) }
-.plan--featured .plan__price { border-color: rgba(255, 255, 255, .15) }
-.plan__amount { display: inline-block; font-size: 3.4rem; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; transition: opacity .25s, transform .25s }
-.plan__per { font-size: var(--fs-small); color: var(--color-stone) }
-.plans.is-switching .plan__amount { opacity: 0; transform: translateY(6px) }
-.plan__list { display: grid; gap: 12px; margin-bottom: 32px; font-size: var(--fs-small) }
-.plan__list li { display: flex; gap: 10px; align-items: flex-start }
-.plan__list svg { flex: none; margin-top: 3px }
-.plan .btn { margin-top: auto }
-
-/* =========================================================
    Testimonials
    ========================================================= */
 .story { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: clamp(32px, 6vw, 110px); align-items: start }
@@ -673,19 +707,6 @@ html:not(.js) .slider-nav { display: none }
 .post:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px }
 
 /* =========================================================
-   Newsletter
-   ========================================================= */
-.newsletter { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding: clamp(40px, 5vw, 64px); border-radius: var(--radius-lg); background: var(--color-mist) }
-.newsletter h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 400; letter-spacing: -.03em; line-height: 1.1 }
-.newsletter p { margin-top: 12px; font-size: var(--fs-small); color: var(--color-stone); max-width: 440px }
-.newsletter__actions { display: flex; flex-wrap: wrap; gap: 10px }
-.subscribe { display: flex; gap: 8px; padding: 6px; border-radius: var(--radius-pill); background: var(--color-white); border: 1px solid var(--color-line); transition: border-color .25s, box-shadow .25s }
-.subscribe input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 0 18px; font-size: var(--fs-small); outline: none }
-/* The input's outline is replaced by a visible ring on the whole field. */
-.subscribe:focus-within { border-color: var(--color-ink); box-shadow: 0 0 0 3px rgba(201, 183, 156, .55) }
-.newsletter .subscribe__msg { margin-top: 12px; font-size: var(--fs-xs); color: var(--color-stone); min-height: 1.2em; padding-left: 18px }
-
-/* =========================================================
    CTA + contact band
    ========================================================= */
 .cta { position: relative; isolation: isolate; overflow: hidden; background: #7b6a58; min-height: clamp(720px, 70vw, 920px); display: flex; flex-direction: column }
@@ -734,6 +755,31 @@ html:not(.js) .slider-nav { display: none }
 .back-to-top:hover svg { transform: rotate(-45deg) translate(2px, -2px) }
 
 /* =========================================================
+   First visit
+   ========================================================= */
+.visit { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(40px, 6vw, 96px); align-items: start }
+.visit h2 { font-size: var(--fs-h2); font-weight: 400; letter-spacing: -.03em; line-height: 1.08 }
+.visit__intro p { margin: 18px 0 28px; max-width: 380px; color: var(--color-stone); font-size: var(--fs-small) }
+.steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--color-line) }
+.steps li { padding: 32px 32px 32px 0; border-bottom: 1px solid var(--color-line) }
+.steps li:nth-child(even) { padding-left: 32px; padding-right: 0; border-left: 1px solid var(--color-line) }
+.steps li::before { display: block; font-size: var(--fs-xs); color: var(--color-muted); margin-bottom: 22px }
+.steps h3 { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.5rem; line-height: 1.15 }
+.steps p { margin-top: 8px; font-size: var(--fs-small); color: var(--color-stone); max-width: 320px }
+.steps__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 22px;
+  color: var(--color-muted);
+}
+.visit__cta {
+  margin-right: 12px;
+  margin-bottom: 12px;
+}
+
+
+/* =========================================================
    Responsive
    ========================================================= */
 @media (max-width: 1280px) {
@@ -763,7 +809,6 @@ html:not(.js) .slider-nav { display: none }
   .focus__grid { grid-template-columns: 1fr }
   .focus__media { max-width: 560px }
   .program, .faq { grid-template-columns: 1fr }
-  .newsletter { grid-template-columns: 1fr }
   .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 240px }
   .gallery figure:first-child { grid-row: span 2 }
 }
@@ -771,6 +816,7 @@ html:not(.js) .slider-nav { display: none }
   .section-head { flex-direction: column; align-items: flex-start }
 }
 @media (max-width: 720px) {
+  .visit { grid-template-columns: 1fr; }
   .site-header { padding: 28px 0 }
   .nav.is-open { top: 84px }
   .hero__foot { flex-direction: column; align-items: flex-start }
@@ -791,29 +837,4 @@ html:not(.js) .slider-nav { display: none }
   .subscribe { flex-direction: column; border-radius: var(--radius-md) }
   .subscribe input { height: 46px }
   .faq__list details p { padding-right: 0 }
-}
-
-
-
-/* =========================================================
-   First visit
-   ========================================================= */
-.visit { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(40px, 6vw, 96px); align-items: start }
-.visit h2 { font-size: var(--fs-h2); font-weight: 400; letter-spacing: -.03em; line-height: 1.08 }
-.visit__intro p { margin: 18px 0 28px; max-width: 380px; color: var(--color-stone); font-size: var(--fs-small) }
-.steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid var(--color-line) }
-.steps li { padding: 32px 32px 32px 0; border-bottom: 1px solid var(--color-line) }
-.steps li:nth-child(even) { padding-left: 32px; padding-right: 0; border-left: 1px solid var(--color-line) }
-.steps li::before { display: block; font-size: var(--fs-xs); color: var(--color-muted); margin-bottom: 22px }
-.steps h3 { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.5rem; line-height: 1.15 }
-.steps p { margin-top: 8px; font-size: var(--fs-small); color: var(--color-stone); max-width: 320px }
-.steps__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 22px;
-  color: var(--color-muted);
-}
-.visit__cta {
-  margin-right: 12px;
 }

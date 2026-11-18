@@ -127,11 +127,6 @@ export const teacher = {
   cta: { label: 'Welcome from Ms. Dula', href: '/blog/note-to-parents/' } satisfies CallToAction,
 };
 
-export const pricingSection = {
-  title: 'Memberships That Fit',
-  intro: 'No joining fees and no long contracts. Pause or cancel anytime from your account.',
-};
-
 export const storiesSection = {
   title: 'The Arts Are Essential',
   intro: 'Dance offers valuable benefits in leadership, creative expression, and being part of something bigger.',
@@ -167,14 +162,6 @@ export const journalSection = {
   title: 'Resources for Students and Families',
   intro: 'Practical notes and resources for students, dancers, and family members.',
   cta: { label: 'All Resources', href: '/blog' } satisfies CallToAction,
-};
-
-export const newsletter = {
-  title: 'A Calmer Inbox, Once a Week',
-  intro:
-    'One short practice, one breathing tip and first access to retreat spots every Sunday morning. Unsubscribe anytime.',
-  placeholder: 'Your email address',
-  buttonLabel: 'Subscribe',
 };
 
 export const cta = {

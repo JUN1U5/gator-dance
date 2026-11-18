@@ -25,7 +25,7 @@ export const site: SiteConfig = {
   isDemo: false,
 
   contact: {
-    email: 'contact@example.com',
+    email: 'boosters@glhsdance.org',
     phone: '(919) 694-9222',
     phoneHref: '9196949222',
     address: {
@@ -47,12 +47,6 @@ export const site: SiteConfig = {
   ],
 
   bookingUrl: 'https://glhsdance.ludus.com/',
-
-  forms: {
-    // e.g. 'https://formspree.io/f/your-form-id' — see README › Contact form.
-    contactAction: '',
-    newsletterAction: '',
-  },
 
   seo: {
     defaultTitle: 'Green Level High School Dance Department | Dance Team',

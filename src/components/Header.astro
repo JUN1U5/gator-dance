@@ -17,9 +17,10 @@ function current(href: string): 'page' | 'true' | undefined {
   if (href !== '/' && path.startsWith(`${href}/`)) return 'true';
   return undefined;
 }
+
 ---
 
-<header class="site-header">
+<header class="site-header" id="siteHeader">
   <div class="container">
     <Logo />
     <nav class="nav" id="primary-nav" aria-label="Primary">
@@ -42,3 +43,53 @@ function current(href: string): 'page' | 'true' | undefined {
     </div>
   </div>
 </header>
+
+<script>
+  const headerEl = document.getElementById('siteHeader');
+
+if (!(headerEl instanceof HTMLElement)) {
+  throw new Error('Missing #siteHeader element');
+}
+
+const header = headerEl;
+
+let lastY = window.scrollY;
+let ticking = false;
+
+const topOffset = 8;
+const revealThreshold = 16;
+
+function updateHeader() {
+  const y = window.scrollY;
+  const goingUp = y < lastY;
+  const delta = Math.abs(y - lastY);
+
+  if (y <= topOffset) {
+    header.classList.remove('is-hidden', 'has-bg');
+    lastY = y;
+    ticking = false;
+    return;
+  }
+
+  if (delta > revealThreshold) {
+    if (goingUp) {
+      header.classList.remove('is-hidden');
+      header.classList.add('has-bg');
+    } else {
+      header.classList.add('is-hidden');
+      header.classList.remove('has-bg');
+    }
+
+    lastY = y;
+  }
+
+  ticking = false;
+}
+
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(updateHeader);
+    ticking = true;
+  }
+});
+</script>

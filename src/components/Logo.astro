@@ -1,23 +1,16 @@
 ---
-import Icon from './Icon.astro';
+// import Icon from './Icon.astro';
 import { site } from '../config/site';
 import { url } from '../utils/url';
----
 
+---
+<!-- attempt to use an image icon  -->
 <a class="logo" href={url('/')} aria-label={`${site.name} home`}>
-  <Icon name="logo" size={30} />
+  <!--   <Icon name="logo" size={30} /> -->
+   <img class="logo__image" src="./favicon_eye.svg" alt={site.name} />
   <span class="logo__word">{site.logoText}</span>
 </a>
 
-<!-- attempt to use an image icon 
-
-  <img
-    class="logo__image"
-    src="/favicon_eye.svg"
-    alt={site.name}
-    height="50"
-  />
-  
 <style>
 .logo {
   display: inline-flex;
@@ -28,7 +21,5 @@ import { url } from '../utils/url';
   display: block;
   height: 30px;
   width: auto;
-  filter: brightness(0) invert(1);
 }
 </style>
--->

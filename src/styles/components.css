@@ -5,6 +5,7 @@
 .site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 24px }
 .logo { display: flex; align-items: center; gap: 10px }
 .site-header .logo { color: var(--color-white) }
+.site-header .logo__image { filter: brightness(0) invert(1) }
 .logo__word { font-size: 1.2rem; font-weight: 500; letter-spacing: -.02em }
 .nav { display: flex; gap: 36px }
 .nav a { color: rgba(255, 255, 255, .92); font-size: var(--fs-small); position: relative; padding: 6px 0 }
@@ -15,7 +16,7 @@
 .menu-toggle .icon-close, .menu-toggle[aria-expanded="true"] .icon-menu { display: none }
 .menu-toggle[aria-expanded="true"] .icon-close { display: block }
 
-/* ===== fixed header that fades in when scrolling UP again with a blurred background (blue-ink)  ====== */
+/* ===== fixed header that fades in when scrolling UP again with a blurred background (blue-ink)  ===== */
 .site-header {
   position: fixed;
   top: 0;
@@ -736,7 +737,6 @@ html:not(.js) .slider-nav { display: none }
    ========================================================= */
 .site-footer { padding: 72px 0 0; background: var(--color-white); font-size: var(--fs-small) }
 .footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; padding-bottom: 56px }
-.site-footer .logo { color: var(--color-ink) }
 .footer__brand p { margin-top: 16px; max-width: 300px; color: var(--color-stone) }
 .footer__social { display: flex; gap: 8px; margin-top: 22px }
 .footer__social a { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--color-line); display: grid; place-items: center; transition: background .25s, color .25s, border-color .25s }

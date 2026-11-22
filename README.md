@@ -6,67 +6,7 @@ The home page for the dance program at Green Level High School, Cary, NC.
 
 **[glhsdance.org](https://glhsdance.org)**
 
-## Features
-
-- **Astro 7**, static output, no UI framework
-- Calm, premium design with an editorial serif + sans type pairing
-- Responsive layout from 320px phones to wide desktops
-- Home page sections: hero, approach, classes, interactive practice focus (tabs + image hotspots), weekly schedule, coaches, first-visit steps, memberships with monthly/yearly toggle, member stories slider, gallery, retreats & workshops, FAQ, latest posts, newsletter and a contact call-to-action
-- Blog powered by an Astro content collection: index with featured post, article pages with breadcrumbs, metadata, tags and related posts
-- Contact page with studio details, opening hours, social links, a location card and a static, provider-ready contact form
-- Custom 404 page
-- Accessible navigation: skip link, `aria-current`, keyboard-operable mobile menu (Escape closes, focus returns), ARIA tabs with arrow-key support, labelled controls, visible focus styles
-- `prefers-reduced-motion` support and graceful no-JavaScript fallbacks (all schedule days listed, menu visible, FAQ works via `<details>`)
-- SEO component: titles, descriptions, canonical URLs, Open Graph, X/Twitter cards
-- JSON-LD structured data (WebSite, HealthAndBeautyBusiness, BlogPosting, BreadcrumbList)
-- Sitemap (`@astrojs/sitemap`), `robots.txt` and an RSS feed for the blog
-- Self-hosted fonts via the Astro Fonts API (preloaded, with metric-matched fallbacks)
-- Custom SVG icon sprite and flower monogram logo (also used for the favicon)
-- Local, pre-optimized WebP images with explicit dimensions; hero prioritized, everything below the fold lazy-loaded
-- Centralized configuration in `src/config/site.ts` and `src/data/*.ts`
-- Sub-path deploys (e.g. GitHub Pages project sites) via a single env var
-
-## Tech stack
-
-| | |
-|---|---|
-| Framework | [Astro](https://astro.build) 7 (static output) |
-| Language | TypeScript (data, config, scripts) |
-| Styling | Plain CSS with design tokens (no CSS framework) |
-| Interactivity | Small vanilla TypeScript `<script>`s, bundled and inlined by Astro |
-| Integrations | `@astrojs/sitemap`, `@astrojs/rss` |
-| Dev tooling | `@astrojs/check`, `typescript` |
-
-## Requirements
-
-- **Node.js 22.12.0 or newer** (required by Astro 7). An `.nvmrc` is included.
-- npm 9.6.5+ (or pnpm / yarn)
-
-## Project structure
-
-```text
-├── astro.config.mjs        Site URL, base path, sitemap, fonts
-├── public/
-│   ├── favicon.svg         Flower monogram favicon
-│   ├── og-default.jpg      Default social sharing image (1200×630)
-│   └── images/             All photography (WebP)
-├── docs/featured.jpg       Featured image for README and the Astro catalog (not used by the site)
-└── src/
-    ├── assets/fonts/       Inter Tight + Instrument Serif (WOFF2, OFL)
-    ├── components/         Section and UI components
-    │   └── icons/IconSprite.astro
-    ├── config/site.ts      Studio name, contact, hours, socials, forms, SEO
-    ├── content/blog/       Blog posts (Markdown)
-    ├── content.config.ts   Blog collection schema
-    ├── data/               Home-page content: classes, schedule, coaches, …
-    ├── layouts/            BaseLayout, PageLayout, BlogPostLayout
-    ├── pages/              /, /contact, /blog, /blog/[slug], 404, rss.xml, robots.txt
-    ├── styles/             tokens.css, global.css, components.css, pages.css
-    ├── utils/              URL, date, post and structured-data helpers
-    └── types.ts            Types for all config and data
-```
-
-Only these routes exist: `/`, `/contact`, `/blog`, `/blog/[slug]` and the 404 page. Classes, schedule, sponsors, and FAQ are sections of the home page, linked with `/#classes`, `/#schedule` and so on, so they work from every page.
+In general, remember that editors should focus on .ts files in the data folder, including `src/data/home.ts`, `src/data/classes.ts`, `src/data/schedule.ts`, `src/data/sponsors.ts`, and `src/data/testimonials.ts`. See the customization section below.
 
 ## Customization
 
@@ -124,6 +64,33 @@ Your content here…
 
 Posts are sorted newest first. The latest post is featured on `/blog`, the newest three appear on the home page and related posts are picked by category and shared tags.
 
+
+## Project structure
+
+```text
+├── astro.config.mjs        Site URL, base path, sitemap, fonts
+├── public/
+│   ├── favicon.svg         Flower monogram favicon
+│   ├── og-default.jpg      Default social sharing image (1200×630)
+│   └── images/             All photography (WebP)
+├── docs/featured.jpg       Featured image for README and the Astro catalog (not used by the site)
+└── src/
+    ├── assets/fonts/       Inter Tight + Instrument Serif (WOFF2, OFL)
+    ├── components/         Section and UI components
+    │   └── icons/IconSprite.astro
+    ├── config/site.ts      Studio name, contact, hours, socials, forms, SEO
+    ├── content/blog/       Blog posts (Markdown)
+    ├── content.config.ts   Blog collection schema
+    ├── data/               Home-page content: classes, schedule, coaches, …
+    ├── layouts/            BaseLayout, PageLayout, BlogPostLayout
+    ├── pages/              /, /contact, /blog, /blog/[slug], 404, rss.xml, robots.txt
+    ├── styles/             tokens.css, global.css, components.css, pages.css
+    ├── utils/              URL, date, post and structured-data helpers
+    └── types.ts            Types for all config and data
+```
+
+Only these routes exist: `/`, `/contact`, `/blog`, `/blog/[slug]` and the 404 page. Classes, schedule, sponsors, and FAQ are sections of the home page, linked with `/#classes`, `/#schedule` and so on, so they work from every page.
+
 ## Deployment
 
 Set `SITE_URL` to your production URL (used for canonical links, Open Graph, sitemap and RSS) on whichever host you use, or replace the demo URL fallback in `astro.config.mjs`. See `.env.example`.
@@ -164,6 +131,42 @@ CC0 covers the photographer's copyright for pxhere images.
 ## Icons and SVG
 
 The theme ships its own SVG icon sprite (`src/components/icons/IconSprite.astro`), rendered once per page and used through `<Icon name="…" />`. It includes the flower monogram logo plus calendar, bag, menu, close, arrows, clock, level, pin, check, plus, camera, play, chat, globe, mail, phone, focus and lotus icons. No icon library or icon font is used. To add an icon, add a `<symbol id="i-name">` to the sprite and its name to `IconName` in `src/types.ts`.
+
+## Features
+
+- **Astro 7**, static output, no UI framework
+- Calm, premium design with an editorial serif + sans type pairing
+- Responsive layout from 320px phones to wide desktops
+- Home page sections: hero, approach, classes, interactive practice focus (tabs + image hotspots), weekly schedule, coaches, first-visit steps, memberships with monthly/yearly toggle, member stories slider, gallery, retreats & workshops, FAQ, latest posts, newsletter and a contact call-to-action
+- Blog powered by an Astro content collection: index with featured post, article pages with breadcrumbs, metadata, tags and related posts
+- Contact page with studio details, opening hours, social links, a location card and a static, provider-ready contact form
+- Custom 404 page
+- Accessible navigation: skip link, `aria-current`, keyboard-operable mobile menu (Escape closes, focus returns), ARIA tabs with arrow-key support, labelled controls, visible focus styles
+- `prefers-reduced-motion` support and graceful no-JavaScript fallbacks (all schedule days listed, menu visible, FAQ works via `<details>`)
+- SEO component: titles, descriptions, canonical URLs, Open Graph, X/Twitter cards
+- JSON-LD structured data (WebSite, HealthAndBeautyBusiness, BlogPosting, BreadcrumbList)
+- Sitemap (`@astrojs/sitemap`), `robots.txt` and an RSS feed for the blog
+- Self-hosted fonts via the Astro Fonts API (preloaded, with metric-matched fallbacks)
+- Custom SVG icon sprite and flower monogram logo (also used for the favicon)
+- Local, pre-optimized WebP images with explicit dimensions; hero prioritized, everything below the fold lazy-loaded
+- Centralized configuration in `src/config/site.ts` and `src/data/*.ts`
+- Sub-path deploys (e.g. GitHub Pages project sites) via a single env var
+
+## Tech stack
+
+| | |
+|---|---|
+| Framework | [Astro](https://astro.build) 7 (static output) |
+| Language | TypeScript (data, config, scripts) |
+| Styling | Plain CSS with design tokens (no CSS framework) |
+| Interactivity | Small vanilla TypeScript `<script>`s, bundled and inlined by Astro |
+| Integrations | `@astrojs/sitemap`, `@astrojs/rss` |
+| Dev tooling | `@astrojs/check`, `typescript` |
+
+## Requirements
+
+- **Node.js 22.12.0 or newer** (required by Astro 7). An `.nvmrc` is included.
+- npm 9.6.5+ (or pnpm / yarn)
 
 ## License
 

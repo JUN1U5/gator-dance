@@ -28,12 +28,12 @@ import { url } from '../utils/url';
               {schedule.map((entry) => (
                 <tr>
                   <td><div class="schedule__time">{entry.date}<small>{entry.year}</small></div></td>
-                  <td><div class="schedule__sponsor">{entry.time}</div></td>
                   <td>
                     <div class="schedule__class">{entry.eventName}</div>
                     {entry.addDetail && <span class="schedule__level">{entry.addDetail}</span>}
                   </td>
                   <td class="schedule__sponsor">{entry.location}</td>
+                  <td><div class="schedule__sponsor">{entry.time}</div></td>
                  <td>
                    {entry.bookingUrl ? (
                     <a class="btn btn--line" href={url(entry.bookingUrl)}>

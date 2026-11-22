@@ -1,8 +1,8 @@
-import type { CallToAction, FocusArea, GalleryImage, HeroWord, ImageData, VisitStep } from '../types';
+import type { CallToAction, GalleryImage, HeroWord, ImageData, VisitStep } from '../types';
 
 /**
  * Copy and images for the home-page sections.
- * Lists (classes, schedule, sponsors, …) live in their own files.
+ * Lists (classes, schedule, sponsors, etc) live in their own .ts files in the data folder.
  * A `\n` inside a title becomes a line break.
  */
 

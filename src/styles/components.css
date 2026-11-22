@@ -16,7 +16,7 @@
 .menu-toggle .icon-close, .menu-toggle[aria-expanded="true"] .icon-menu { display: none }
 .menu-toggle[aria-expanded="true"] .icon-close { display: block }
 
-/* ===== fixed header that fades in when scrolling UP again with a blurred background (blue-ink)  ===== */
+/* ===== fixed header that fades in when scrolling UP again with a blurred background ===== */
 .site-header {
   position: fixed;
   top: 0;
@@ -51,7 +51,7 @@ transition:
 
 /* shown while scrolling up, with dark blurred background */
 .site-header.has-bg {
-  background: rgba(14, 37, 59, 0.78);
+  background: rgba(28, 27, 25, .85); 
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
@@ -643,34 +643,6 @@ html:not(.js) .slider-nav { display: none }
 .gallery figcaption { position: absolute; left: 14px; bottom: 14px }
 .gallery__note { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 28px; border-radius: var(--radius-md); background: var(--color-mist) }
 .gallery__note p { font-family: var(--font-serif); font-style: italic; font-size: 1.6rem; line-height: 1.2 }
-
-/* =========================================================
-   Retreats
-   ========================================================= */
-.retreats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px }
-.retreat { 
-  position: relative; 
-  border-radius: var(--radius-lg); 
-  overflow: hidden; 
-  min-height: 480px; 
-  color: var(--color-white); 
-  display: flex; 
-  flex-direction: column; 
-  justify-content: flex-end; 
-  padding: 22px; 
-  background: #6f6a60 
-}
-.retreat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; transition: transform .8s var(--ease-soft) }
-.retreat:hover img { transform: scale(1.04) }
-.retreat::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0, 0, 0, .05) 30%, rgba(0, 0, 0, .65) 100%) }
-.retreat > *:not(img) { position: relative; z-index: 2 }
-.retreat__date { align-self: flex-start; text-align: center; padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, .9); color: var(--color-ink); line-height: 1.05 }
-.retreat__date strong { display: block; font-size: 1.6rem; font-weight: 400; letter-spacing: -.03em }
-.retreat__date span { font-size: var(--fs-xs) }
-.retreat__location { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: var(--fs-xs); color: rgba(255, 255, 255, .85) }
-.retreat h3 { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.9rem; line-height: 1.1 }
-.retreat p { margin-top: 8px; font-size: var(--fs-small); color: rgba(255, 255, 255, .85) }
-.retreat__row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .25); font-size: var(--fs-small) }
 
 /* =========================================================
    FAQ

@@ -2,7 +2,7 @@ import type { CallToAction, FocusArea, GalleryImage, HeroWord, ImageData, VisitS
 
 /**
  * Copy and images for the home-page sections.
- * Lists (classes, schedule, sponsors, pricing, …) live in their own files.
+ * Lists (classes, schedule, sponsors, …) live in their own files.
  * A `\n` inside a title becomes a line break.
  */
 
@@ -24,34 +24,6 @@ export const hero = {
   },
 };
 
-// Remove the following TODO
-export const approach = {
-  title: 'About the Program',
-  intro:
-    'The Green Level Dance Department is a program that offers beginner to advance level dance classes during the school day as a fine arts credit.',
- content: {
-    title: "Our Director",
-    text: "My name is Andrea Dula and I am the dance teacher and Dance Team Coach at Green Level High School. I am from Raleigh, North Carolina and I have been dancing since the age of three. I am trained in modern, contemporary, ballet, hip hop, and jazz. I graduated from Meredith College with a Bachelor of Arts in Dance Education with a K-12 licensure. I currently still dance in a company and I love performing! I am excited to be a director of this program and I can’t wait to dance with everyone!",
-    image: { 
-      src: '/images/dula-headshot.jpg', 
-      alt: 'Program director Andrea Dula' 
-    } satisfies ImageData,
-    cta: { 
-      label: 'A note for parents', 
-      href: '/blog/note-to-parents/' 
-    } satisfies CallToAction,
-  },
-detail: {
-    title: 'About Our Department',
-    text: 'The Green Level Dance Department is a program that offers beginning-advance level dance classes during the school day as a fine arts credit. Our program focuses on teaching Ballet, Modern/Contemporary, Jazz, Tap, and Choreography. We have one concert each semester filled with both student and teacher choreography from all genres.',
-    image: {
-      src: '/images/dance-teal.jpg',
-      alt: 'Students gathered together at the venue'
-    },
-  }
-};
-
-
 export const classesSection = {
   title: 'Core Classes',
   intro:
@@ -66,38 +38,6 @@ export const danceTeam = {
   image: { src: '/images/Dance-Team-Camp.jpg', alt: 'The Green Level High School Dance Team showing off their award at UDA camp' },
   cta: { label: 'Tryouts', href: '/blog/tryouts' } satisfies CallToAction,
 }
-
-export const focus = {
-  title: 'Poses Shaped Around You',
-  intro:
-    'Our coaches bring years of teaching to every session, adjusting each pose to your comfort, mobility and pace.',
-  image: { src: '/images/focus-seated.webp', alt: 'Woman seated cross-legged on a mat in the dunes, facing the sea with her back to the camera' } satisfies ImageData,
-  /** Index of the area that is active on page load. */
-  initial: 1,
-  areas: [
-    {
-      title: 'Release Your Neck',
-      description: 'Slow neck rolls and gentle side stretches melt the tension that builds up after long hours at a screen.',
-      spot: 'Neck',
-      x: '58%',
-      y: '37%',
-    },
-    {
-      title: 'Open Your Shoulders',
-      description: 'Heart-opening poses counter hunched posture, widen the chest and make every breath feel fuller.',
-      spot: 'Shoulders',
-      x: '72%',
-      y: '46%',
-    },
-    {
-      title: 'Lengthen Your Spine',
-      description: 'Seated twists and folds create space between the vertebrae, easing lower back pain and improving mobility.',
-      spot: 'Spine',
-      x: '57%',
-      y: '66%',
-    },
-  ] satisfies FocusArea[],
-};
 
 export const scheduleSection = {
   title: 'Upcoming Dance Events',
@@ -146,12 +86,6 @@ export const gallery = {
   noteLinkLabel: 'Follow @g_l_dance',
 };
 
-export const retreatsSection = {
-  title: 'Core Classes',
-  intro: 'Welcome to dance class. In this class, we will learn many different dance genres such as ballet, jazz, modern, contemporary, tap, and other world genres, along with dance history, dance vocabulary, and dance kinesiology.',
-  cta: { label: 'More Class Info', href: '/info' } satisfies CallToAction,
-};
-
 export const faqSection = {
   title: 'Common Questions',
   intro: 'Questions about the dance program? Here are some common topics, with everything you need to know. Please feel free to reach out with any questions.',
@@ -170,7 +104,7 @@ export const cta = {
   intro: 'Invest in the future of the arts and our Green Level dancers!',
   button: { label: 'Become a Booster!', href: '/boosters' } satisfies CallToAction,
   contactLabel: 'Get in touch with us',
-  image: { src: '/images/Dance_IMG_3235_L.JPG', alt: '' } satisfies ImageData,
+  image: { src: '/images/Dance_IMG_3235_L.JPG', alt: 'A crowd of GLHS dancers pose and vogue on stage' } satisfies ImageData,
   marquee: { before: 'Dance,', emphasis: 'Dance' },
 };
 

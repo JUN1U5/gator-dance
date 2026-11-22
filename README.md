@@ -70,7 +70,7 @@ Posts are sorted newest first. The latest post is featured on `/blog`, the newes
 ```text
 ├── astro.config.mjs        Site URL, base path, sitemap, fonts
 ├── public/
-│   ├── favicon.svg         Flower monogram favicon
+│   ├── favicon.svg         Site favicon
 │   ├── og-default.jpg      Default social sharing image (1200×630)
 │   └── images/             All photography (WebP)
 ├── docs/featured.jpg       Featured image for README and the Astro catalog (not used by the site)

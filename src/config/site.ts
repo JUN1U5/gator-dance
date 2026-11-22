@@ -25,7 +25,7 @@ export const site: SiteConfig = {
   isDemo: false,
 
   contact: {
-    email: 'boosters@glhsdance.org',
+    email: 'danceadmin@glhsdance.org',
     phone: '(919) 694-9222',
     phoneHref: '9196949222',
     address: {

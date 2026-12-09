@@ -37,7 +37,7 @@ In general, remember that editors should focus on .ts files in the data folder, 
 
 **Schedule.** One entry per day; each class needs `time`, `period`, `className`, `instructor`, `duration` and can take an optional `level` and `bookingUrl`. "Reserve" falls back to `site.bookingUrl`.
 
-**Images.** Put files in `public/images/` and reference them as `/images/your-file.webp`. Always write meaningful `alt` text; use `alt: ''` only for decorative images. Recommended sizes: hero 2200×1400, page heroes 2000×1125, class cards 900×720, coaches 720×960, retreats 800×1000, blog 1600×1000.
+**Images.** Put files in `public/images/` and reference them as `/images/your-file.webp`. Always write meaningful `alt` text; use `alt: ''` only for decorative images. Recommended sizes: hero 2200×1400, page heroes 2000×1125, class cards 900×720, blog 1600×1000.
 
 **Demo mode.** `site.isDemo` keeps the placeholder address and phone number out of the structured data. Set it to `false` once your real details are in place.
 
@@ -64,7 +64,6 @@ Your content here…
 
 Posts are sorted newest first. The latest post is featured on `/blog`, the newest three appear on the home page and related posts are picked by category and shared tags.
 
-
 ## Project structure
 
 ```text
@@ -81,7 +80,7 @@ Posts are sorted newest first. The latest post is featured on `/blog`, the newes
     ├── config/site.ts      Studio name, contact, hours, socials, forms, SEO
     ├── content/blog/       Blog posts (Markdown)
     ├── content.config.ts   Blog collection schema
-    ├── data/               Home-page content: classes, schedule, coaches, …
+    ├── data/               Home-page content: classes, schedule, testimonials, …
     ├── layouts/            BaseLayout, PageLayout, BlogPostLayout
     ├── pages/              /, /contact, /blog, /blog/[slug], 404, rss.xml, robots.txt
     ├── styles/             tokens.css, global.css, components.css, pages.css
@@ -91,82 +90,33 @@ Posts are sorted newest first. The latest post is featured on `/blog`, the newes
 
 Only these routes exist: `/`, `/contact`, `/blog`, `/blog/[slug]` and the 404 page. Classes, schedule, sponsors, and FAQ are sections of the home page, linked with `/#classes`, `/#schedule` and so on, so they work from every page.
 
-## Deployment
-
-Set `SITE_URL` to your production URL (used for canonical links, Open Graph, sitemap and RSS) on whichever host you use, or replace the demo URL fallback in `astro.config.mjs`. See `.env.example`.
-
-- **Vercel** — import the repository; Vercel detects Astro. Build command `npm run build`, output directory `dist`. Add `SITE_URL` under *Environment Variables*.
-- **Netlify** — build command `npm run build`, publish directory `dist`. Add `SITE_URL` in *Site configuration › Environment variables*.
-- **Cloudflare Pages** — framework preset *Astro*, build command `npm run build`, output directory `dist`. Add `SITE_URL` (and `NODE_VERSION=22` if needed).
-- **GitHub Pages** — use the official [withastro/action](https://github.com/withastro/action) workflow (see Astro's [GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/)). For a project site served from `https://<user>.github.io/<repo>/`, set `SITE_URL=https://<user>.github.io` and `BASE_PATH=/<repo>` as environment variables in the workflow's build step. All internal links and assets respect the base path.
-- **Any static host** — run `npm run build` and upload the contents of `dist/`. Configure the host to serve `404.html` for missing pages.
-
-## Images
-
-All photographs were sourced from [pxhere.com](https://pxhere.com), where each photo page states it is released under **CC0 1.0 Public Domain** ("free for personal and commercial use, no attribution required"). The license was checked on every source page before download. The files were cropped, resized and converted to WebP for this theme; `yoga-hero.webp` was also tonally darkened at the top so the navigation stays legible.
-
-Attribution is not required, but sources are listed here for transparency:
-
-| File (`public/images/`) | Source |
-|---|---|
-| `blog-02.webp` | [pxhere.com/en/photo/1127997](https://pxhere.com/en/photo/1127997) |
-| `blog-05.webp` | [pxhere.com/en/photo/956878](https://pxhere.com/en/photo/956878) |
-| `cta-coast.webp` | [pxhere.com/en/photo/7904](https://pxhere.com/en/photo/7904) |
-| `focus-seated.webp` | [pxhere.com/en/photo/1084638](https://pxhere.com/en/photo/1084638) |
-| `gallery-01.webp` | [pxhere.com/en/photo/1338804](https://pxhere.com/en/photo/1338804) |
-| `gallery-02.webp` | [pxhere.com/en/photo/1002100](https://pxhere.com/en/photo/1002100) |
-| `gallery-03.webp` | [pxhere.com/en/photo/493352](https://pxhere.com/en/photo/493352) |
-| `gallery-04.webp` | [pxhere.com/en/photo/949488](https://pxhere.com/en/photo/949488) |
-| `retreat-01.webp` | [pxhere.com/en/photo/1179715](https://pxhere.com/en/photo/1179715) |
-| `retreat-02.webp` | [pxhere.com/en/photo/1349125](https://pxhere.com/en/photo/1349125) |
-| `retreat-03.webp` | [pxhere.com/en/photo/6169](https://pxhere.com/en/photo/6169) |
-| `yoga-hero.webp` | [pxhere.com/en/photo/1175713](https://pxhere.com/en/photo/1175713) |
-| `yoga-meditation.webp` | [pxhere.com/en/photo/820708](https://pxhere.com/en/photo/820708) |
-| `page-contact.webp` | [pxhere.com/en/photo/1058656](https://pxhere.com/en/photo/1058656) (crop of `class-breathwork`) |
-| `page-blog.webp` | [pxhere.com/en/photo/820708](https://pxhere.com/en/photo/820708) (crop of `yoga-meditation`) |
-| `../og-default.jpg` | [pxhere.com/en/photo/1175713](https://pxhere.com/en/photo/1175713) (crop of `yoga-hero`) |
-
-CC0 covers the photographer's copyright for pxhere images.
-
-## Icons and SVG
-
-The theme ships its own SVG icon sprite (`src/components/icons/IconSprite.astro`), rendered once per page and used through `<Icon name="…" />`. It includes the flower monogram logo plus calendar, bag, menu, close, arrows, clock, level, pin, check, plus, camera, play, chat, globe, mail, phone, focus and lotus icons. No icon library or icon font is used. To add an icon, add a `<symbol id="i-name">` to the sprite and its name to `IconName` in `src/types.ts`.
-
-## Features
-
-- **Astro 7**, static output, no UI framework
-- Calm, premium design with an editorial serif + sans type pairing
-- Responsive layout from 320px phones to wide desktops
-- Home page sections: hero, approach, classes, interactive practice focus (tabs + image hotspots), weekly schedule, coaches, first-visit steps, memberships with monthly/yearly toggle, member stories slider, gallery, retreats & workshops, FAQ, latest posts, newsletter and a contact call-to-action
-- Blog powered by an Astro content collection: index with featured post, article pages with breadcrumbs, metadata, tags and related posts
-- Contact page with studio details, opening hours, social links, a location card and a static, provider-ready contact form
-- Custom 404 page
-- Accessible navigation: skip link, `aria-current`, keyboard-operable mobile menu (Escape closes, focus returns), ARIA tabs with arrow-key support, labelled controls, visible focus styles
-- `prefers-reduced-motion` support and graceful no-JavaScript fallbacks (all schedule days listed, menu visible, FAQ works via `<details>`)
-- SEO component: titles, descriptions, canonical URLs, Open Graph, X/Twitter cards
-- JSON-LD structured data (WebSite, HealthAndBeautyBusiness, BlogPosting, BreadcrumbList)
-- Sitemap (`@astrojs/sitemap`), `robots.txt` and an RSS feed for the blog
-- Self-hosted fonts via the Astro Fonts API (preloaded, with metric-matched fallbacks)
-- Custom SVG icon sprite and flower monogram logo (also used for the favicon)
-- Local, pre-optimized WebP images with explicit dimensions; hero prioritized, everything below the fold lazy-loaded
-- Centralized configuration in `src/config/site.ts` and `src/data/*.ts`
-- Sub-path deploys (e.g. GitHub Pages project sites) via a single env var
-
 ## Tech stack
 
-| | |
-|---|---|
-| Framework | [Astro](https://astro.build) 7 (static output) |
-| Language | TypeScript (data, config, scripts) |
-| Styling | Plain CSS with design tokens (no CSS framework) |
+|               |                                                                    |
+| ------------- | ------------------------------------------------------------------ |
+| Framework     | [Astro](https://astro.build) 7 (static output)                     |
+| Language      | TypeScript (data, config, scripts)                                 |
+| Styling       | Plain CSS with design tokens (no CSS framework)                    |
 | Interactivity | Small vanilla TypeScript `<script>`s, bundled and inlined by Astro |
-| Integrations | `@astrojs/sitemap`, `@astrojs/rss` |
-| Dev tooling | `@astrojs/check`, `typescript` |
+| Integrations  | `@astrojs/sitemap`, `@astrojs/rss`                                 |
+| Dev tooling   | `@astrojs/check`, `typescript`                                     |
 
 ## Requirements
 
 - **Node.js 22.12.0 or newer** (required by Astro 7). An `.nvmrc` is included.
 - npm 9.6.5+ (or pnpm / yarn)
+
+## Images
+
+Images and photographs related to the GLHS Dance and Visual Arts Programs are used here by permission.
+
+Stock photographs were sourced from [pxhere.com](https://pxhere.com), where each photo page states it is released under **CC0 1.0 Public Domain** ("free for personal and commercial use, no attribution required"). The license was checked on every source page before download. Some files were cropped, resized and converted to WebP for this theme.
+
+CC0 covers the photographer's copyright for pxhere images, not GLHS photographs.
+
+## Icons and SVG
+
+The theme ships its own SVG icon sprite (`src/components/icons/IconSprite.astro`), rendered once per page and used through `<Icon name="…" />`. It includes the flower monogram logo plus calendar, bag, menu, close, arrows, clock, level, pin, check, plus, camera, play, chat, globe, mail, phone, focus and lotus icons. No icon library or icon font is used. To add an icon, add a `<symbol id="i-name">` to the sprite and its name to `IconName` in `src/types.ts`.
 
 ## License
 
